@@ -20,10 +20,10 @@ Feito isso, vamos criar a database, usuário e setar os privilégios:
 `MariaDB [(none)]> quit;`
 
 Agora vamos importar a database:
-$ sudo mysql roundcube < /var/www/html/roundcube/SQL/mysql.initial.sql
+`$ sudo mysql roundcube < /var/www/html/roundcube/SQL/mysql.initial.sql`
 
 Vamos criar uma virtual host no apache, para isso execute o comando:
-$ sudo nano /etc/apache2/sites-available/roundcube.conf
+`$ sudo nano /etc/apache2/sites-available/roundcube.conf`
 
 Agora adicione o seguinte codigo:
 <VirtualHost *:80>
