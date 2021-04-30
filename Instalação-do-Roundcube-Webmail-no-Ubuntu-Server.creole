@@ -20,32 +20,32 @@ Feito isso, vamos criar a database, usuário e setar os privilégios:
 `MariaDB [(none)]> quit;`
 
 Agora vamos importar a database:
-`$ sudo mysql roundcube < /var/www/html/roundcube/SQL/mysql.initial.sql`
+$ sudo mysql roundcube < /var/www/html/roundcube/SQL/mysql.initial.sql
 
 Vamos criar uma virtual host no apache, para isso execute o comando:
-`$ sudo nano /etc/apache2/sites-available/roundcube.conf`
+$ sudo nano /etc/apache2/sites-available/roundcube.conf
 
 Agora adicione o seguinte codigo:
-`<VirtualHost *:80>`
-  `ServerName tecmint.com`
-  `DocumentRoot /var/www/html/roundcubemail/`
+<VirtualHost *:80>
+  ServerName tecmint.com
+  DocumentRoot /var/www/html/roundcubemail/
 
-  `ErrorLog ${APACHE_LOG_DIR}/roundcube_error.log`
-  `CustomLog ${APACHE_LOG_DIR}/roundcube_access.log combined`
+  ErrorLog ${APACHE_LOG_DIR}/roundcube_error.log
+  CustomLog ${APACHE_LOG_DIR}/roundcube_access.log combined
 
-  `<Directory />`
-    `Options FollowSymLinks`
-    `AllowOverride All`
-  `</Directory>`
+  <Directory />
+    Options FollowSymLinks
+    AllowOverride All
+  </Directory>
 
-  `<Directory /var/www/html/roundcubemail/>`
-    `Options FollowSymLinks MultiViews`
-    `AllowOverride All`
-    `Order allow,deny`
-    `allow from all`
-  `</Directory>`
+  <Directory /var/www/html/roundcubemail/>
+    Options FollowSymLinks MultiViews
+    AllowOverride All
+    Order allow,deny
+    allow from all
+  </Directory>
 
-`</VirtualHost>`
+</VirtualHost>
 
 Depois de feito é só habilitar o virtual host e reiniciar o apache:
 `$ sudo a2ensite roundcube.conf`
