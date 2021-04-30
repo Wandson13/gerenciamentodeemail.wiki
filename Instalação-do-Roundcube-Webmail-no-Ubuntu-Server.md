@@ -5,6 +5,8 @@ O Roundcube Webmail é um cliente IMAP gratuito e de código aberto baseado na w
 # Instalação e Configuração
 
 Para realizar a instalação, deverá baixar os arquivos, extrair e mover para a pasta **/var/www/html/**, também vamos setar as permissões de acesso dos arquivos:
+
+
 `$ wget https://github.com/roundcube/roundcubemail/releases/download/1.4.8/roundcubemail-1.4.8.tar.gz`
 `$ tar -xvf roundcubemail-1.4.8.tar.gz`
 `$ sudo mv roundcubemail-1.4.8 /var/www/html/roundcube`
@@ -12,6 +14,8 @@ Para realizar a instalação, deverá baixar os arquivos, extrair e mover para a
 `$ sudo chmod 755 -R /var/www/html/roundcube/`
 
 Feito isso, vamos criar a database, usuário e setar os privilégios:
+
+
 `$ mariadb`
 `MariaDB [(none)]> CREATE DATABASE roundcube DEFAULT CHARACTER SET utf8 COLLATE utf8_general_ci;`
 `MariaDB [(none)]> CREATE USER roundcubeuser@localhost IDENTIFIED BY 'password';`
@@ -20,12 +24,18 @@ Feito isso, vamos criar a database, usuário e setar os privilégios:
 `MariaDB [(none)]> quit;`
 
 Agora vamos importar a database:
+ 
+
 `$ sudo mysql roundcube < /var/www/html/roundcube/SQL/mysql.initial.sql`
 
 Vamos criar uma virtual host no apache, para isso execute o comando:
+
+
 `$ sudo nano /etc/apache2/sites-available/roundcube.conf`
 
 Agora adicione o seguinte codigo:
+
+
 <VirtualHost *:80>
   ServerName tecmint.com
   DocumentRoot /var/www/html/roundcubemail/
@@ -48,5 +58,7 @@ Agora adicione o seguinte codigo:
 </VirtualHost>
 
 Depois de feito é só habilitar o virtual host e reiniciar o apache:
+
+
 `$ sudo a2ensite roundcube.conf`
 `$ sudo systemctl reload apache2`
