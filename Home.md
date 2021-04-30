@@ -1,1 +1,14 @@
-Welcome to the gerenciamentodeemail wiki!
+FACIMP - Faculdade de Imperatriz
+Núcleo de Tecnologia (https://github.com/NT-Facimp)
+Disciplina: L
+Professor  Paulo Henrique Sousa Barbosa (https://github.com/agenteph)
+
+# Documentação:
+ 
+Links da atividade:
+
+1. Instalação do Postfix Mail Server no Ubuntu Server
+2. Instalação do Dovecot IMAP e POP no Ubuntu Server
+3. Instalação do Roundcube Webmail no Ubuntu Server
+
+
