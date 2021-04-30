@@ -1,6 +1,12 @@
 FACIMP - Faculdade de Imperatriz
+
+
 Núcleo de Tecnologia (https://github.com/NT-Facimp)
-Disciplina: L
+
+
+Disciplina: LABORATÓRIO DE REDES - CODIGO LIVRE - WYF0740
+
+
 Professor  Paulo Henrique Sousa Barbosa (https://github.com/agenteph)
 
 # Documentação:
