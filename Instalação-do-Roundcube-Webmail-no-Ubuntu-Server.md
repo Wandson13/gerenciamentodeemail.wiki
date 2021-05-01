@@ -41,6 +41,7 @@ Feito isso, vamos criar a database, usuário e setar os privilégios:
 
 `MariaDB [(none)]> quit;`
 
+
 Agora vamos importar a database:
  
 
@@ -62,7 +63,7 @@ Agora adicione o seguinte codigo:
  ServerName tecmint.com
 
 
-  DocumentRoot /var/www/html/roundcubemail/
+  DocumentRoot /var/www/html/roundcube/
 
 
   ErrorLog ${APACHE_LOG_DIR}/roundcube_error.log
@@ -83,7 +84,7 @@ Agora adicione o seguinte codigo:
   </Directory>
 
 
-  <Directory /var/www/html/roundcubemail/>
+  <Directory /var/www/html/roundcube/>
 
 
     Options FollowSymLinks MultiViews
@@ -111,3 +112,56 @@ Depois de feito é só habilitar o virtual host e reiniciar o apache:
 
 
 `$ sudo systemctl reload apache2`
+
+
+Depois de reiniciado, vamos acessar a configuração do Roundcube, no seguinte modo: 
+
+
+`http://yourdomain.com/roundcube/installer/`
+
+
+Dê next para seguir a configuração:
+![](https://imgur.com/qUjsXr1.png)
+
+
+Agora, configure a database como foi criado no começo:
+![](https://imgur.com/8dPavII.png)
+
+
+Depois de configurado, você pode ver as configurações no seguinte diretório **/var/www/html/roundcube/config**: 
+![](https://imgur.com/wO9Z3C2.png)
+
+
+Em seguida, você pode realizar um teste enviando e-mails dentro do seu gerenciador:
+![](https://imgur.com/REpYUaC.png)
+
+
+Depois de instalado, vamos remover a pasta installer dentro do diretório do roundcube:
+
+
+`$ sudo rm /var/www/html/roundcube/installer/ -r`
+
+
+Agora é só acessar o seu link e digitar usuário e senha:
+
+
+`http://yourdomain.com/roundcubemail/`
+
+
+![](https://imgur.com/fsFd992.png)
+
+
+Essa é sua pagina principal:
+
+
+![](https://imgur.com/jAw7UPx.png)
+
+
+Agora vamos criar um usuário e definir sua senha, usando os seguintes comandos:
+
+
+`$ sudo useradd myusername`
+
+
+`$ sudo passwd myusername`
+
