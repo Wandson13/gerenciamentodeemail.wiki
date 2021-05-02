@@ -57,10 +57,10 @@ Depois de instalado, você pode localizar as configurações do postfix em **/et
 Verifique a versão e se o postfix está ativo com os seguintes comandos:
 
 
-`$ postconf mail_version
+`$ postconf mail_version`
 
 
-$ sudo systemctl status postfix`
+`$ sudo systemctl status postfix`
 
 
 ![Postfix status](https://imgur.com/NZSzIIt.png)
